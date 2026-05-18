@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONSTA.COM – About Us Page Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ── LEGEND ── */
+        .legend {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 12px 16px;
+            font-size: 11px;
+            z-index: 999;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .leg-nav {
+            background: #ffb347;
+        }
+
+        .leg-hero {
+            background: #a8c4e0;
+        }
+
+        .leg-section {
+            background: #c8e6c9;
+        }
+
+        .leg-card {
+            background: #e1bee7;
+        }
+
+        .leg-footer {
+            background: #b0bec5;
+        }
+
+        /* ── WIREFRAME LABEL STYLE ── */
+        .wf-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .wf-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .wf-desc {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+
+        /* ── PLACEHOLDER SHAPES ── */
+        .img-placeholder {
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 11px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder::before,
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            background: #bbb;
+            width: 100%;
+            height: 1px;
+        }
+
+        .img-placeholder::before {
+            transform: rotate(var(--r1, 12deg));
+        }
+
+        .img-placeholder::after {
+            transform: rotate(var(--r2, -12deg));
+        }
+
+        .img-placeholder span {
+            position: relative;
+            z-index: 1;
+            background: #ddd;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .btn-placeholder {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 2px solid #555;
+            font-size: 11px;
+            font-family: 'Courier New', monospace;
+            margin-right: 8px;
+            cursor: default;
+        }
+
+        .btn-placeholder.filled {
+            background: #555;
+            color: #fff;
+        }
+
+        .btn-placeholder.light {
+            border-color: #f0ede8;
+            color: #f0ede8;
+        }
+
+        .btn-placeholder.light.filled {
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ── SECTION WRAPPER ── */
+        .section-wrapper {
+            border: 1.5px dashed #aaa;
+            margin: 0;
+            position: relative;
+        }
+
+        .section-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 2px 8px;
+            z-index: 10;
+        }
+
+        .annotation {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #e74c3c;
+            margin-top: 8px;
+        }
+
+        .annotation::before {
+            content: '📌';
+            font-size: 11px;
+        }
+
+        .ip-tag {
+            display: inline-block;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #888;
+            padding: 1px 6px;
+            margin-right: 4px;
+            color: #555;
+        }
+
+        /* ════════════════════════════
+     1. NAVBAR
+  ════════════════════════════ */
+        .navbar {
+            background: #ffb347;
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-logo {
+            width: 100px;
+            height: 32px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb347;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .navbar-links span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: default;
+            padding-bottom: 2px;
+        }
+
+        .navbar-links span.active {
+            border-bottom: 2px solid #1a1a1a;
+            font-weight: bold;
+        }
+
+        .navbar-cta {
+            background: #1a1a1a;
+            color: #ffb347;
+            padding: 6px 16px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ════════════════════════════
+     2. PAGE HEADER
+  ════════════════════════════ */
+        .page-header {
+            background: #a8c4e0;
+            padding: 100px 40px 70px;
+            position: relative;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .breadcrumb {
+            position: absolute;
+            top: 24px;
+            left: 40px;
+            font-size: 10px;
+            color: #5577aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb span {
+            color: #1a1a1a;
+        }
+
+        .header-bg-placeholder {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #b8d4ea, #8aafc8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-bg-text {
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: -4px;
+            user-select: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+        }
+
+        .page-header-content .wf-label {
+            color: #5577aa;
+        }
+
+        .page-header-content h1 {
+            font-size: 56px;
+            font-weight: bold;
+            line-height: 1.0;
+            color: #1a1a1a;
+            margin: 8px 0 16px;
+        }
+
+        .page-header-content .wf-desc {
+            font-size: 13px;
+            color: #334;
+            line-height: 1.7;
+        }
+
+        /* ════════════════════════════
+     3. COMPANY BACKGROUND
+  ════════════════════════════ */
+        .section-background {
+            background: #fff8f0;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .section-background .wf-title {
+            font-size: 28px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-background .wf-desc {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .bg-img {
+            height: 360px;
+            --r1: 6deg;
+            --r2: -6deg;
+        }
+
+        /* founding year badge */
+        .founded-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #f0ede8;
+            font-size: 11px;
+            padding: 6px 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #1a1a1a;
+            border: 1.5px solid #1a1a1a;
+            margin-top: 32px;
+        }
+
+        .stat-item {
+            background: #fff8f0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* ════════════════════════════
+     4. MISSION & VISION
+  ════════════════════════════ */
+        .section-mission {
+            background: #1a1a1a;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .mission-block {
+            padding: 48px 40px;
+            border: 1px solid #333;
+        }
+
+        .mission-block.vision {
+            background: #222;
+        }
+
+        .mission-eyebrow {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffb347;
+            margin-bottom: 12px;
+        }
+
+        .mission-block .wf-title {
+            font-size: 24px;
+            color: #f0ede8;
+            margin-bottom: 16px;
+        }
+
+        .mission-block .wf-desc {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .mission-quote {
+            margin-top: 20px;
+            padding-left: 16px;
+            border-left: 3px solid #ffb347;
+            font-size: 13px;
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* ════════════════════════════
+     5. MONSTA ACHIEVEMENTS
+  ════════════════════════════ */
+        .section-achievements {
+            background: #fafafa;
+            padding: 80px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1.5px solid #1a1a1a;
+        }
+
+        .section-header .wf-title {
+            font-size: 28px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .achievement-card {
+            background: #fff;
+            border: 1.5px solid #ddd;
+            padding: 24px;
+            position: relative;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #ffb347;
+        }
+
+        .achievement-year {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .achievement-card .wf-title {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .achievement-card .wf-desc {
+            font-size: 11px;
+        }
+
+        .award-badge {
+            display: inline-block;
+            background: #fff8e1;
+            border: 1px solid #ffb347;
+            color: #b8860b;
+            font-size: 9px;
+            padding: 2px 8px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ════════════════════════════
+     7. LEADERSHIP / TEAM (Optional)
+  ════════════════════════════ */
+        .section-team {
+            background: #fff;
+            padding: 80px 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            border: 1.5px solid #eee;
+            background: #fafafa;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .team-avatar {
+            height: 180px;
+            background: #e1bee7;
+            --r1: 20deg;
+            --r2: -20deg;
+            margin-bottom: 16px;
+        }
+
+        .team-name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .team-role {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+
+        /* ════════════════════════════
+     8. FOOTER
+  ════════════════════════════ */
+        .footer {
+            background: #b0bec5;
+            padding: 50px 40px 24px;
+            border-top: 2px solid #1a1a1a;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col .wf-title {
+            font-size: 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            display: block;
+            font-size: 11px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #9eacb4;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #667;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEGEND -->
+    <div class="legend">
+        <div><span class="leg-nav"></span> Navbar</div>
+        <div><span class="leg-hero"></span> Header / Banner</div>
+        <div><span class="leg-section"></span> Content Section</div>
+        <div><span class="leg-card"></span> Card / IP Element</div>
+        <div><span class="leg-footer"></span> Footer</div>
+        <div style="margin-top:8px; color:#aaa; font-size:9px;">MONSTA.COM — ABOUT US PAGE<br>Desktop First · v1.0</div>
+    </div>
+
+    <!-- ══════════════════════════════
+     1. NAVBAR
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">01 · Navbar</span>
+        <nav class="navbar">
+            <a class="navbar-logo" href="index.html">MONSTA</a>
+            <div class="navbar-links">
+                <span class="active"><a href="aboutus.html">About Us</a></span>
+                <span><a href="ourIPs.html">Our IPs</a></span>
+                <span><a href="partnership.html">Our Partnership</a></span>
+                <span><a href="https://news.monsta.com/">Blog</a></span>
+                <span><a href="career.html">Career</a></span>
+                <span><a href="contactus.html">Contact</a></span>
+            </div>
+            <div class="navbar-cta">Store →</div>
+        </nav>
+    </div>
+
+    <!-- ══════════════════════════════
+     2. PAGE HEADER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">02 · Page Header</span>
+        <div class="page-header">
+            <div class="breadcrumb">Home / <span>About Us</span></div>
+            <div class="header-bg-placeholder">
+                <div class="header-bg-text">MONSTA</div>
+            </div>
+            <div class="page-header-content">
+                <div class="wf-label">Who We Are</div>
+                <h1>Telling Stories<br>That Inspire<br>Generations</h1>
+                <div class="wf-desc">
+                    Short intro paragraph — 2 to 3 sentences about MONSTA as a company.
+                    What they do, where they started, and their mission at a glance.
+                </div>
+                <div class="annotation">Background: large faded MONSTA wordmark or studio visual</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     3. COMPANY BACKGROUND
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">03 · Company Background</span>
+        <div class="section-background">
+            <div>
+                <div class="founded-badge">Est. [ Year ]</div>
+                <div class="wf-title" style="font-size:28px; margin-bottom:16px; line-height:1.2;">When &amp;
+                    Why<br>MONSTA Was Founded</div>
+                <div class="wf-desc">
+                    This section tells the origin story of MONSTA. When was it founded? By who? What problem or passion
+                    drove its creation?
+                    Keep it human and relatable — not just corporate facts.
+                </div>
+                <div class="wf-desc" style="margin-top:12px;">
+                    Second paragraph — how MONSTA grew from its early days to where it is now.
+                    Highlight a key turning point or milestone that defined the company.
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">[ X ]+</div>
+                        <div class="stat-label">Original IPs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">[ X ]</div>
+                        <div class="stat-label">Years Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">[ X ]M+</div>
+                        <div class="stat-label">Fans Worldwide</div>
+                    </div>
+                </div>
+                <div class="annotation">Fill in real numbers from MONSTA's actual data</div>
+            </div>
+
+            <div class="img-placeholder bg-img"><span>Studio / Founding Team Photo or Timeline Visual</span></div>
+        </div>
+    </div>
+
+<!-- ══════════════════════════════7. LEADERSHIP / TEAM══════════════════════════════ -->
+        <div class="section-wrapper">
+            <span class="section-tag">07 · Leadership Team</span>
+            <div class="section-team">
+                <div class="section-header" style="margin-bottom:0;">
+                    <div>
+                        <div class="wf-label">Section 07 · Optional</div>
+                        <div class="wf-title">The People Behind MONSTA</div>
+                        <div class="wf-desc">Showcase key leadership — adds credibility and humanises the brand</div>
+                    </div>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="img-placeholder team-avatar"><span>Photo</span></div>
+                        <div class="team-name">[ Full Name ]</div>
+                        <div class="team-role">CEO / Founder</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="img-placeholder team-avatar"><span>Photo</span></div>
+                        <div class="team-name">[ Full Name ]</div>
+                        <div class="team-role">Creative Director</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="img-placeholder team-avatar"><span>Photo</span></div>
+                        <div class="team-name">[ Full Name ]</div>
+                        <div class="team-role">Head of Production</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="img-placeholder team-avatar"><span>Photo</span></div>
+                        <div class="team-name">[ Full Name ]</div>
+                        <div class="team-role">Head of Marketing</div>
+                    </div>
+                </div>
+                <div class="annotation" style="margin-top:24px;">Check with management if they want this section or prefer
+                    to skip it</div>
+            </div>
+        </div>
+
+    <!-- ══════════════════════════════
+     4. MISSION & VISION
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">04 · Mission &amp; Vision</span>
+        <div class="section-mission">
+            <div class="mission-block">
+                <div class="mission-eyebrow">Our Mission</div>
+                <div class="wf-title">What We're<br>Here To Do</div>
+                <div class="wf-desc" style="margin-top:16px;">
+                    1–3 sentences. What is MONSTA's day-to-day purpose?
+                    Why do they show up to work every day?
+                </div>
+                <div class="mission-quote">
+                    "[ Quote or tagline that represents MONSTA's mission in one powerful sentence. ]"
+                </div>
+                <div class="annotation" style="color:#ffb347;">Use MONSTA's actual mission statement here</div>
+            </div>
+            <div class="mission-block vision">
+                <div class="mission-eyebrow">Our Vision</div>
+                <div class="wf-title" style="color:#f0ede8;">Where We're<br>Going</div>
+                <div class="wf-desc" style="margin-top:16px;">
+                    1–3 sentences. What does MONSTA want to achieve in the long run?
+                    What does success look like 10 years from now?
+                </div>
+                <div class="mission-quote">
+                    "[ Vision statement — where MONSTA wants to be in the future. ]"
+                </div>
+                <div class="annotation" style="color:#ffb347;">Use MONSTA's actual vision statement here</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     5. MONSTA ACHIEVEMENTS
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">05 · Monsta Achievements</span>
+        <div class="section-achievements">
+            <div class="section-header">
+                <div>
+                    <div class="wf-label">Section 05</div>
+                    <div class="wf-title">Awards &amp; Achievements</div>
+                    <div class="wf-desc">Milestones and recognition that MONSTA has earned through the years</div>
+                </div>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Achievement 1 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description — what this award/achievement was for, and why it matters to
+                        MONSTA.</div>
+                    <div class="award-badge">🏆 Award</div>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description — what this award/achievement was for, and why it matters to
+                        MONSTA.</div>
+                    <div class="award-badge">🏆 Award</div>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description — what this award/achievement was for, and why it matters to
+                        MONSTA.</div>
+                    <div class="award-badge">📺 Milestone</div>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description.</div>
+                    <div class="award-badge">🌏 Recognition</div>
+                </div>
+
+                <!-- Achievement 5 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description.</div>
+                    <div class="award-badge">🏆 Award</div>
+                </div>
+
+                <!-- Achievement 6 -->
+                <div class="achievement-card">
+                    <div class="achievement-year">[ Year ]</div>
+                    <div class="wf-title">[ Award or Milestone Name ]</div>
+                    <div class="wf-desc">Short description.</div>
+                    <div class="award-badge">📺 Milestone</div>
+                </div>
+            </div>
+            <div class="annotation">Fill with MONSTA's real awards — check company records</div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════
+     8. FOOTER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">08 · Footer</span>
+        <div class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div
+                        style="width:100px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#ffb347;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:16px;">
+                        MONSTA</div>
+                    <div class="wf-desc">Short company tagline or mission statement.</div>
+                    <div style="margin-top:16px;display:flex;gap:10px;">
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            FB</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            IG</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            YT</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            TW</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="wf-title">Company</div>
+                    <span class="footer-link">About Us</span>
+                    <span class="footer-link">Career</span>
+                    <span class="footer-link">News</span>
+                    <span class="footer-link">Contact</span>
+                </div>
+                <div>
+                    <div class="wf-title">Our IPs</div>
+                    <span class="footer-link">BoBoi Boy</span>
+                    <span class="footer-link">Mechamato</span>
+                    <span class="footer-link">All Series</span>
+                    <span class="footer-link">All Films</span>
+                </div>
+                <div>
+                    <div class="wf-title">Products</div>
+                    <span class="footer-link">MONSTA Store</span>
+                    <span class="footer-link">MGC (MY)</span>
+                    <span class="footer-link">MGC (ID)</span>
+                    <span class="footer-link">Report Issue</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 MONSTA Studio. All rights reserved.</span>
+                <span>Privacy Policy · Terms of Use</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

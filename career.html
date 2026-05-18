@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONSTA.COM – Career Page Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ── LEGEND ── */
+        .legend {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 12px 16px;
+            font-size: 11px;
+            z-index: 999;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .leg-nav {
+            background: #ffb347;
+        }
+
+        .leg-hero {
+            background: #a8c4e0;
+        }
+
+        .leg-section {
+            background: #c8e6c9;
+        }
+
+        .leg-card {
+            background: #e1bee7;
+        }
+
+        .leg-footer {
+            background: #b0bec5;
+        }
+
+        /* ── WIREFRAME LABELS ── */
+        .wf-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .wf-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .wf-desc {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+
+        /* ── PLACEHOLDERS ── */
+        .img-placeholder {
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 11px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder::before,
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            background: #bbb;
+            width: 100%;
+            height: 1px;
+        }
+
+        .img-placeholder::before {
+            transform: rotate(var(--r1, 12deg));
+        }
+
+        .img-placeholder::after {
+            transform: rotate(var(--r2, -12deg));
+        }
+
+        .img-placeholder span {
+            position: relative;
+            z-index: 1;
+            background: #ddd;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .btn-placeholder {
+            display: inline-block;
+            padding: 10px 24px;
+            border: 2px solid #555;
+            font-size: 11px;
+            font-family: 'Courier New', monospace;
+            margin-right: 8px;
+            cursor: default;
+        }
+
+        .btn-placeholder.filled {
+            background: #555;
+            color: #fff;
+        }
+
+        .btn-placeholder.light {
+            border-color: #f0ede8;
+            color: #f0ede8;
+        }
+
+        .btn-placeholder.light.filled {
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ── SECTION WRAPPER ── */
+        .section-wrapper {
+            border: 1.5px dashed #aaa;
+            margin: 0;
+            position: relative;
+        }
+
+        .section-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 2px 8px;
+            z-index: 10;
+        }
+
+        .annotation {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #e74c3c;
+            margin-top: 8px;
+        }
+
+        .annotation::before {
+            content: '📌';
+            font-size: 11px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #888;
+            padding: 2px 8px;
+            margin-right: 4px;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        .tag.dark {
+            background: #1a1a1a;
+            color: #f0ede8;
+            border-color: #1a1a1a;
+        }
+
+        .tag.green {
+            background: #c8e6c9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .tag.yellow {
+            background: #fff8e1;
+            border-color: #ffb347;
+            color: #b8860b;
+        }
+
+        /* ════════════════════════════
+     1. NAVBAR
+  ════════════════════════════ */
+        .navbar {
+            background: #ffb347;
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-logo {
+            width: 100px;
+            height: 32px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb347;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .navbar-links span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: default;
+            padding-bottom: 2px;
+        }
+
+        .navbar-links span.active {
+            border-bottom: 2px solid #1a1a1a;
+            font-weight: bold;
+        }
+
+        .navbar-cta {
+            background: #1a1a1a;
+            color: #ffb347;
+            padding: 6px 16px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ════════════════════════════
+     2. PAGE HEADER
+  ════════════════════════════ */
+        .page-header {
+            background: #a8c4e0;
+            min-height: 420px;
+            padding: 100px 40px 70px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .breadcrumb {
+            position: absolute;
+            top: 24px;
+            left: 40px;
+            font-size: 10px;
+            color: #5577aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb span {
+            color: #1a1a1a;
+        }
+
+        .header-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #b8d4ea, #8aafc8);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 60px;
+            overflow: hidden;
+        }
+
+        .header-illustration {
+            width: 420px;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.1);
+            --r1: 5deg;
+            --r2: -5deg;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+        }
+
+        .header-illustration::before,
+        .header-illustration::after {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .header-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(168, 196, 224, 0.95) 45%, transparent 80%);
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .page-header-content h1 {
+            font-size: 54px;
+            font-weight: bold;
+            line-height: 1.0;
+            color: #1a1a1a;
+            margin: 8px 0 16px;
+        }
+
+        .page-header-content .wf-desc {
+            font-size: 13px;
+            color: #334;
+            line-height: 1.7;
+        }
+
+        /* Open positions badge */
+        .open-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 8px 16px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .open-dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+        }
+
+        /* ════════════════════════════
+     5. JOB LISTINGS
+  ════════════════════════════ */
+        .section-jobs {
+            background: #fafafa;
+            padding: 80px 40px;
+        }
+
+        .jobs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #1a1a1a;
+        }
+
+        .jobs-header .wf-title {
+            font-size: 28px;
+        }
+
+        /* Filter row */
+        .jobs-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            padding: 6px 16px;
+            border: 1.5px solid #ccc;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            cursor: default;
+            background: #fff;
+        }
+
+        .filter-btn.active {
+            background: #1a1a1a;
+            color: #f0ede8;
+            border-color: #1a1a1a;
+        }
+
+        /* Job cards */
+        .jobs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .job-card {
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            padding: 24px 28px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .job-card:hover {
+            border-color: #1a1a1a;
+        }
+
+        .job-card-left {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .job-dept {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        .job-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .job-card-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .job-type-badge {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            background: #c8e6c9;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+
+        .job-apply-btn {
+            padding: 8px 20px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            cursor: default;
+            border: none;
+        }
+
+        /* No jobs placeholder -->
+  .no-jobs {
+    padding: 60px; text-align: center;
+    border: 2px dashed #ddd; background: #fff;
+  }
+  .no-jobs .wf-title { font-size: 16px; margin-bottom: 8px; }
+
+  /* ════════════════════════════
+     6. OPEN APPLICATION
+  ════════════════════════════ */
+        .section-open-apply {
+            background: #c8e6c9;
+            padding: 70px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .section-open-apply .wf-title {
+            font-size: 26px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .section-open-apply .wf-desc {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Application form placeholder -->
+  .form-placeholder {
+    background: #fff; border: 1.5px solid #1a1a1a; padding: 28px;
+  }
+  .form-field {
+    margin-bottom: 16px;
+  }
+  .form-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; height: 38px; background: #f5f5f5;
+    border: 1.5px solid #ddd; display: block;
+  }
+  .form-input.textarea { height: 80px; }
+  .form-upload {
+    width: 100%; height: 60px; background: #f5f5f5;
+    border: 2px dashed #ccc; display: flex; align-items: center;
+    justify-content: center; font-size: 10px; color: #aaa;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .form-submit {
+    width: 100%; padding: 12px; background: #1a1a1a;
+    color: #f0ede8; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; font-family: 'Courier New', monospace; cursor: default; border: none; margin-top: 8px;
+  }
+
+          /* ════════════════════════════
+     6. MONSTA CULTURE
+  ════════════════════════════ */
+        .section-culture {
+            background: #c8e6c9;
+            padding: 80px 40px;
+        }
+
+        .section-culture .wf-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .culture-intro {
+            margin-bottom: 40px;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 240px 240px;
+            gap: 12px;
+        }
+
+        .culture-img {
+            --r1: 8deg;
+            --r2: -8deg;
+        }
+
+        .culture-img:nth-child(1) {
+            grid-column: span 5;
+            grid-row: span 2;
+        }
+
+        .culture-img:nth-child(2) {
+            grid-column: span 4;
+        }
+
+        .culture-img:nth-child(3) {
+            grid-column: span 3;
+        }
+
+        .culture-img:nth-child(4) {
+            grid-column: span 3;
+        }
+
+        .culture-img:nth-child(5) {
+            grid-column: span 4;
+        }
+
+        .culture-caption {
+            margin-top: 24px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .culture-value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #444;
+        }
+
+        .value-dot {
+            width: 10px;
+            height: 10px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ════════════════════════════
+     8. FOOTER
+  ════════════════════════════ */
+        .footer {
+            background: #b0bec5;
+            padding: 50px 40px 24px;
+            border-top: 2px solid #1a1a1a;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col .wf-title {
+            font-size: 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            display: block;
+            font-size: 11px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #9eacb4;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #667;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEGEND -->
+    <div class="legend">
+        <div><span class="leg-nav"></span> Navbar</div>
+        <div><span class="leg-hero"></span> Header / Banner</div>
+        <div><span class="leg-section"></span> Content Section</div>
+        <div><span class="leg-card"></span> Card / Job Listing</div>
+        <div><span class="leg-footer"></span> Footer</div>
+        <div style="margin-top:8px; color:#aaa; font-size:9px;">MONSTA.COM — CAREER PAGE<br>Desktop First · v1.0</div>
+    </div>
+
+    <!-- ══════════════════════════════
+     1. NAVBAR
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">01 · Navbar</span>
+        <nav class="navbar">
+            <div class="navbar-logo"><a href="index.html">MONSTA</a></div>
+            <div class="navbar-links">
+                <span><a href="aboutus.html">About Us</a></span>
+                <span><a href="ourIPs.html">Our IPs</a></span>
+                <span><a href="partnership.html">Our Partnership</a></span>
+                <span><a href="https://news.monsta.com/">Blog</a></span>
+                <span class="active"><a href="career.html">Career</a></span>
+                <span><a href="contactus.html">Contact</a></span>
+            </div>
+            <div class="navbar-cta">Store →</div>
+        </nav>
+    </div>
+
+    <!-- ══════════════════════════════
+     2. PAGE HEADER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">02 · Page Header</span>
+        <div class="page-header">
+            <div class="breadcrumb">Home / <span>Career</span></div>
+            <div class="header-bg">
+                <div class="header-illustration">
+                    <span>Studio / Team Illustration or Photo</span>
+                </div>
+                <div class="header-gradient"></div>
+            </div>
+            <div class="page-header-content">
+                <div class="wf-label">Join The Team</div>
+                <h1>Build Worlds.<br>Tell Stories.<br>Join MONSTA.</h1>
+                <div class="wf-desc">
+                    1–2 sentences about what it's like to work at MONSTA.
+                    Make it exciting — this is recruitment marketing, not just a job board.
+                </div>
+                <div class="open-badge">
+                    <div class="open-dot"></div>
+                    [ X ] Open Positions Available
+                </div>
+                <div class="annotation">Update the number of open positions dynamically or manually</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         3. MONSTA CULTURE
+    ══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">03 · Monsta's Culture</span>
+        <div class="section-culture">   
+            <div class="culture-intro">
+                <div class="wf-label">Section 03</div>
+                <div class="wf-title">Life at MONSTA</div>
+                <div class="wf-desc" style="max-width:560px;">
+                    A short paragraph about MONSTA's team culture, creative environment, and what it feels like to work
+                    here.
+                    Make it feel warm and human — this also doubles as recruitment material.
+                </div>
+            </div>
+    
+            <!-- Photo mosaic grid -->
+            <div class="culture-grid">
+                <div class="img-placeholder culture-img"><span>Team / Studio — Large Photo</span></div>
+                <div class="img-placeholder culture-img"><span>Team Working</span></div>
+                <div class="img-placeholder culture-img"><span>Studio Shot</span></div>
+                <div class="img-placeholder culture-img"><span>Team Event</span></div>
+                <div class="img-placeholder culture-img"><span>Behind the Scenes</span></div>
+            </div>
+    
+            <!-- Culture values -->
+            <div class="culture-caption">
+                <div class="culture-value">
+                    <div class="value-dot"></div> Creativity
+                </div>
+                <div class="culture-value">
+                    <div class="value-dot"></div> Collaboration
+                </div>
+                <div class="culture-value">
+                    <div class="value-dot"></div> Passion for Storytelling
+                </div>
+                <div class="culture-value">
+                    <div class="value-dot"></div> Inclusivity
+                </div>
+                <div class="culture-value">
+                    <div class="value-dot"></div> Growth Mindset
+                </div>
+            </div>
+            <div class="annotation">Use real team photos — candid shots feel more authentic than staged ones</div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     4. JOB LISTINGS
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">04 · Job Listings — Open Positions</span>
+        <div class="section-jobs">
+            <div class="jobs-header">
+                <div>
+                    <div class="wf-label">Section 04</div>
+                    <div class="wf-title">Open Positions at MONSTA</div>
+                    <div class="wf-desc">Current job openings across all departments</div>
+                </div>
+            </div>
+
+            <!-- Department filter -->
+            <div class="jobs-filter">
+                <div class="filter-btn active">All Departments</div>
+                <div class="filter-btn">Animation</div>
+                <div class="filter-btn">Technology</div>
+                <div class="filter-btn">Marketing</div>
+                <div class="filter-btn">Creative</div>
+                <div class="filter-btn">Operations</div>
+            </div>
+            <div class="annotation" style="margin-bottom:20px;">Filter buttons = JavaScript toggle to show/hide jobs by
+                department</div>
+
+            <!-- Job listing cards -->
+            <div class="jobs-list">
+
+                <div class="job-card">
+                    <div class="job-card-left">
+                        <div class="job-dept">Animation Department</div>
+                        <div class="job-title">[ Job Title — e.g. 2D Animator ]</div>
+                        <div class="job-meta">
+                            <div class="tag">📍 Kuala Lumpur</div>
+                            <div class="tag">Full Time</div>
+                            <div class="tag green">🟢 Open</div>
+                        </div>
+                    </div>
+                    <div class="job-card-right">
+                        <div class="job-type-badge">Full Time</div>
+                        <div class="job-apply-btn">Apply Now →</div>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-left">
+                        <div class="job-dept">Technology Department</div>
+                        <div class="job-title">[ Job Title — e.g. Web Developer ]</div>
+                        <div class="job-meta">
+                            <div class="tag">📍 Kuala Lumpur</div>
+                            <div class="tag">Full Time</div>
+                            <div class="tag green">🟢 Open</div>
+                        </div>
+                    </div>
+                    <div class="job-card-right">
+                        <div class="job-type-badge">Full Time</div>
+                        <div class="job-apply-btn">Apply Now →</div>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-left">
+                        <div class="job-dept">Creative Department</div>
+                        <div class="job-title">[ Job Title — e.g. Storyboard Artist ]</div>
+                        <div class="job-meta">
+                            <div class="tag">📍 Remote</div>
+                            <div class="tag">Contract</div>
+                            <div class="tag yellow">🟡 Closing Soon</div>
+                        </div>
+                    </div>
+                    <div class="job-card-right">
+                        <div class="job-type-badge" style="background:#fff8e1; border-color:#ffb347; color:#b8860b;">
+                            Contract</div>
+                        <div class="job-apply-btn">Apply Now →</div>
+                    </div>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-card-left">
+                        <div class="job-dept">Marketing Department</div>
+                        <div class="job-title">[ Job Title — e.g. Social Media Executive ]</div>
+                        <div class="job-meta">
+                            <div class="tag">📍 Kuala Lumpur</div>
+                            <div class="tag">Full Time</div>
+                            <div class="tag green">🟢 Open</div>
+                        </div>
+                    </div>
+                    <div class="job-card-right">
+                        <div class="job-type-badge">Full Time</div>
+                        <div class="job-apply-btn">Apply Now →</div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="annotation" style="margin-top:16px;">Each job card → clicking "Apply Now" scrolls to Open
+                Application form below OR links to a separate application page</div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     5. OPEN APPLICATION FORM
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">05 · Open Application Form</span>
+        <div class="section-open-apply">
+            <div>
+                <div class="wf-label">Section 05 · Don't See Your Role?</div>
+                <div class="wf-title" style="font-size:26px; margin-bottom:12px; line-height:1.2;">Send Us an<br>Open
+                    Application</div>
+                <div class="wf-desc">
+                    Don't see a role that fits? We're always open to hearing from passionate people.
+                    Drop us your details and portfolio — we'll reach out if there's a match.
+                </div>
+                <div class="wf-desc" style="margin-top:12px;">
+                    This is especially useful for creative roles like animators, writers, and designers
+                    who want to be considered for future openings.
+                </div>
+                <div class="annotation">This encourages talent to apply even when no roles are posted</div>
+            </div>
+
+            <!-- Simple application form -->
+            <div class="form-placeholder">
+                <div class="wf-label" style="margin-bottom:16px;">Open Application Form</div>
+
+                <div class="form-field">
+                    <label class="form-label">Full Name *</label>
+                    <div class="form-input"></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Email Address *</label>
+                    <div class="form-input"></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Role / Area of Interest *</label>
+                    <div class="form-input"></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Tell Us About Yourself *</label>
+                    <div class="form-input textarea"></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Portfolio / Resume (PDF or link)</label>
+                    <div class="form-upload">+ Upload File or Paste Link</div>
+                </div>
+                <div class="form-submit">Submit Application →</div>
+                <div class="annotation">Form submits to HR email or a Google Form / ATS system</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     6. FOOTER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">06 · Footer</span>
+        <div class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div
+                        style="width:100px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#ffb347;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:16px;">
+                        MONSTA</div>
+                    <div class="wf-desc">Short company tagline or mission statement.</div>
+                    <div style="margin-top:16px;display:flex;gap:10px;">
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            FB</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            IG</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            YT</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            TW</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="wf-title">Company</div>
+                    <span class="footer-link">About Us</span>
+                    <span class="footer-link">Career</span>
+                    <span class="footer-link">News</span>
+                    <span class="footer-link">Contact</span>
+                </div>
+                <div>
+                    <div class="wf-title">Our IPs</div>
+                    <span class="footer-link">BoBoi Boy</span>
+                    <span class="footer-link">Mechamato</span>
+                    <span class="footer-link">All Series</span>
+                    <span class="footer-link">All Films</span>
+                </div>
+                <div>
+                    <div class="wf-title">Products</div>
+                    <span class="footer-link">MONSTA Store</span>
+                    <span class="footer-link">MGC (MY)</span>
+                    <span class="footer-link">MGC (ID)</span>
+                    <span class="footer-link">Report Issue</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 MONSTA Studio. All rights reserved.</span>
+                <span>Privacy Policy · Terms of Use</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

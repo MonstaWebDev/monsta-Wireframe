@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONSTA.COM – Our IPs Page Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ── LEGEND ── */
+        .legend {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 12px 16px;
+            font-size: 11px;
+            z-index: 999;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .leg-nav {
+            background: #ffb347;
+        }
+
+        .leg-hero {
+            background: #a8c4e0;
+        }
+
+        .leg-section {
+            background: #c8e6c9;
+        }
+
+        .leg-card {
+            background: #e1bee7;
+        }
+
+        .leg-footer {
+            background: #b0bec5;
+        }
+
+        /* ── WIREFRAME LABEL STYLE ── */
+        .wf-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .wf-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .wf-desc {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        /* ── PLACEHOLDER SHAPES ── */
+        .img-placeholder {
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 11px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder::before,
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            background: #bbb;
+            width: 100%;
+            height: 1px;
+        }
+
+        .img-placeholder::before {
+            transform: rotate(var(--r1, 12deg));
+        }
+
+        .img-placeholder::after {
+            transform: rotate(var(--r2, -12deg));
+        }
+
+        .img-placeholder span {
+            position: relative;
+            z-index: 1;
+            background: #ddd;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .btn-placeholder {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 2px solid #555;
+            font-size: 11px;
+            font-family: 'Courier New', monospace;
+            margin-right: 8px;
+            cursor: default;
+        }
+
+        .btn-placeholder.filled {
+            background: #555;
+            color: #fff;
+        }
+
+        /* ── SECTION WRAPPER ── */
+        .section-wrapper {
+            border: 1.5px dashed #aaa;
+            margin: 0;
+            position: relative;
+        }
+
+        .section-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #1a1a1a;
+            color: #f0ede8;
+            padding: 2px 8px;
+            z-index: 10;
+        }
+
+        .annotation {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #e74c3c;
+            margin-top: 8px;
+        }
+
+        .annotation::before {
+            content: '📌';
+            font-size: 11px;
+        }
+
+        .ip-tag {
+            display: inline-block;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #888;
+            padding: 1px 6px;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        /* ════════════════════════════
+     1. NAVBAR
+  ════════════════════════════ */
+        .navbar {
+            background: #ffb347;
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-logo {
+            width: 100px;
+            height: 32px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb347;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .navbar-links span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: default;
+            padding-bottom: 2px;
+        }
+
+        .navbar-links span.active {
+            border-bottom: 2px solid #1a1a1a;
+            font-weight: bold;
+        }
+
+        .navbar-cta {
+            background: #1a1a1a;
+            color: #ffb347;
+            padding: 6px 16px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ════════════════════════════
+     2. HEADER SECTION
+  ════════════════════════════ */
+        .page-header {
+            background: #a8c4e0;
+            padding: 80px 40px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 360px;
+            position: relative;
+        }
+
+        .page-header-text .wf-label {
+            color: #5577aa;
+        }
+
+        .page-header-text h1 {
+            font-size: 52px;
+            font-weight: bold;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        .page-header-text .wf-desc {
+            font-size: 13px;
+            color: #334;
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .page-header-visual {
+            height: 240px;
+            --r1: 8deg;
+            --r2: -8deg;
+        }
+
+        .breadcrumb {
+            position: absolute;
+            top: 24px;
+            left: 40px;
+            font-size: 10px;
+            color: #5577aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb span {
+            color: #1a1a1a;
+        }
+
+        /* ════════════════════════════
+     3. FILTER / TAB BAR
+  ════════════════════════════ */
+        .filter-bar {
+            background: #fff;
+            padding: 0 40px;
+            border-bottom: 2px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            position: sticky;
+            top: 60px;
+            z-index: 90;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0;
+        }
+
+        .tab {
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-right: 1px solid #eee;
+            cursor: default;
+        }
+
+        .tab.active {
+            background: #1a1a1a;
+            color: #f0ede8;
+            font-weight: bold;
+        }
+
+        .filter-count {
+            font-size: 10px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .annotation.inline {
+            display: inline-flex;
+            margin-top: 0;
+            margin-left: 12px;
+        }
+
+        /* ════════════════════════════
+     4. ALL IPs GRID — Overview
+  ════════════════════════════ */
+        .section-all-ips {
+            background: #fafafa;
+            padding: 60px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 32px;
+        }
+
+        .section-header-left .wf-title {
+            font-size: 20px;
+        }
+
+        /* IP Cards Grid */
+        .ip-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .ip-card {
+            background: #e1bee7;
+            border: 1.5px solid #1a1a1a;
+            cursor: default;
+            transition: none;
+        }
+
+        .ip-card.featured {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ip-card-img {
+            --r1: 15deg;
+            --r2: -15deg;
+        }
+
+        .ip-card-img.tall {
+            height: 280px;
+        }
+
+        .ip-card-img.normal {
+            height: 200px;
+        }
+
+        .ip-card-img.featured-img {
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .ip-card-body {
+            padding: 16px;
+        }
+
+        .ip-card-body .wf-title {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .ip-card-body .wf-desc {
+            font-size: 11px;
+        }
+
+        .ip-card-meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .ip-card-meta .year {
+            font-size: 9px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .arrow-link {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #555;
+        }
+
+        /* ════════════════════════════
+     5. SERIES IPs SUB-SECTION
+  ════════════════════════════ */
+        .section-series {
+            background: #c8e6c9;
+            padding: 60px 40px;
+        }
+
+        .subsection-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .subsection-label h2 {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .subsection-label .line {
+            flex: 1;
+            height: 1px;
+            background: #aaa;
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .series-card {
+            background: #fff;
+            border: 1.5px solid #1a1a1a;
+        }
+
+        .series-card-img {
+            height: 200px;
+            --r1: 12deg;
+            --r2: -12deg;
+        }
+
+        .series-card-body {
+            padding: 14px;
+        }
+
+        .series-card-body .wf-title {
+            font-size: 13px;
+        }
+
+        .ep-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #f0ede8;
+            font-size: 9px;
+            padding: 2px 8px;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* ════════════════════════════
+     6. FILMS/MOVIES SUB-SECTION
+  ════════════════════════════ */
+        .section-films {
+            background: #fff8f0;
+            padding: 60px 40px;
+        }
+
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .film-card {
+            background: #e1bee7;
+            border: 1.5px solid #1a1a1a;
+        }
+
+        .film-card-img {
+            height: 260px;
+            --r1: 10deg;
+            --r2: -10deg;
+        }
+
+        .film-card-body {
+            padding: 14px;
+        }
+
+        .film-year {
+            font-size: 9px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .film-card-body .wf-title {
+            font-size: 13px;
+        }
+
+        /* ════════════════════════════
+     7. CTA STRIP
+  ════════════════════════════ */
+        .cta-strip {
+            background: #1a1a1a;
+            padding: 50px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-strip .wf-title {
+            font-size: 20px;
+            color: #f0ede8;
+        }
+
+        .cta-strip .wf-desc {
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .btn-placeholder.light {
+            border-color: #f0ede8;
+            color: #f0ede8;
+        }
+
+        .btn-placeholder.light.filled {
+            background: #f0ede8;
+            color: #1a1a1a;
+        }
+
+        /* ════════════════════════════
+     8. FOOTER
+  ════════════════════════════ */
+        .footer {
+            background: #b0bec5;
+            padding: 50px 40px 24px;
+            border-top: 2px solid #1a1a1a;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col .wf-title {
+            font-size: 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            display: block;
+            font-size: 11px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #9eacb4;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #667;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEGEND -->
+    <div class="legend">
+        <div><span class="leg-nav"></span> Navbar</div>
+        <div><span class="leg-hero"></span> Header / Banner</div>
+        <div><span class="leg-section"></span> Content Section</div>
+        <div><span class="leg-card"></span> Card / IP Element</div>
+        <div><span class="leg-footer"></span> Footer</div>
+        <div style="margin-top:8px; color:#aaa; font-size:9px;">MONSTA.COM — OUR IPs PAGE<br>Desktop First · v1.0</div>
+    </div>
+
+    <!-- ══════════════════════════════
+     1. NAVBAR
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">01 · Navbar</span>
+        <nav class="navbar">
+            <div class="navbar-logo"><a href="index.html">MONSTA</a></div>
+            <div class="navbar-links">
+                <span><a href="aboutus.html">About Us</a></span>
+                <span class="active"><a href="ourIPs.html">Our IPs</a></span>
+                <span><a href="partnership.html">Our Partnership</a></span>
+                <span><a href="https://news.monsta.com/">Blog</a></span>
+                <span><a href="career.html">Career</a></span>
+                <span><a href="contactus.html">Contact</a></span>
+            </div>
+            <div class="navbar-cta">Store →</div>
+        </nav>
+    </div>
+
+    <!-- ══════════════════════════════
+     2. PAGE HEADER / BANNER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">02 · Page Header</span>
+        <div class="page-header">
+            <div class="breadcrumb">Home / <span>Our IPs</span></div>
+            <div class="page-header-text">
+                <div class="wf-label">Our Intellectual Properties</div>
+                <h1>Original<br>Worlds &amp;<br>Characters</h1>
+                <div class="wf-desc">
+                    Discover MONSTA's original IPs — from animated series to feature films.
+                    Stories crafted to inspire generations across Malaysia and beyond.
+                </div>
+                <div class="annotation">Tagline should reflect MONSTA's brand voice</div>
+            </div>
+            <div class="img-placeholder page-header-visual"><span>Collage / Group Shot of All IPs</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     3. FILTER / TAB BAR
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">03 · Filter Tab Bar (Sticky)</span>
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <div class="tab">Series</div>
+                <div class="tab">Films / Movies</div>
+                <div class="tab">Shorts</div>
+            </div>
+            <div>
+                <span class="filter-count">Showing 8 IPs</span>
+                <span class="annotation inline">Filter updates grid below without page reload</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     4. SERIES IPs SUB-SECTION
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">04 · Series IPs — By IP (filtered view)</span>
+        <div class="section-series">
+            <div class="subsection-label">
+                <h2>Series IPs</h2>
+                <div class="line"></div>
+                <div class="wf-label">Animated Series</div>
+            </div>
+
+            <div class="series-grid">
+                <div class="series-card">
+                    <a href="indivIP.html">
+                        <div class="img-placeholder series-card-img"><span>Series Thumbnail</span></div>
+                    </a>
+                    <div class="series-card-body">
+                        <div class="ip-tag">Series</div>
+                        <div class="wf-title">BoBoiBoy</div>
+                        <div class="wf-desc">Short description of the series.</div>
+                        <div class="ep-badge">Season 1–4 · 80+ Episodes</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Series →</div>
+                    </div>
+                </div>
+                <div class="series-card">
+                    <a href="indivIP.html">
+                        <div class="img-placeholder series-card-img"><span>Series Thumbnail</span></div>
+                    </a>
+                    <div class="series-card-body">
+                        <div class="ip-tag">Series</div>
+                        <div class="wf-title">[ Series Name ]</div>
+                        <div class="wf-desc">Short description of the series.</div>
+                        <div class="ep-badge">Season 1–2 · 30+ Episodes</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Series →</div>
+                    </div>
+                </div>
+                <div class="series-card">
+                    <a href="indivIP.html">
+                        <div class="img-placeholder series-card-img"><span>Series Thumbnail</span></div>
+                    </a>
+                    <div class="series-card-body">
+                        <div class="ip-tag">Series</div>
+                        <div class="wf-title">[ Series Name ]</div>
+                        <div class="wf-desc">Short description of the series.</div>
+                        <div class="ep-badge">Ongoing</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Series →</div>
+                    </div>
+                </div>
+                    <div class="series-card-body">
+                        <div class="ip-tag">Series</div>
+                        <div class="wf-title">[ Series Name ]</div>
+                        <div class="wf-desc">Short description of the series.</div>
+                        <div class="ep-badge">Ongoing</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Series →</div>
+                    </div>
+                </div>
+            </div>
+            <div class="annotation">Filter tab "Series" shows only this section's cards</div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     5. FILMS / MOVIES SUB-SECTION
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">05 · Films / Movies — By Year</span>
+        <div class="section-films">
+            <div class="subsection-label">
+                <h2>Films &amp; Movies</h2>
+                <div class="line"></div>
+                <div class="wf-label">Feature Films</div>
+            </div>
+
+            <div class="films-grid">
+                <div class="film-card">
+                    <a href="soleIP.html">
+                        <div class="img-placeholder film-card-img"><span>Movie Poster</span></div>
+                    </a>
+                    <div class="film-card-body">
+                        <div class="film-year">2021</div>
+                        <div class="wf-title">Mechamato Movie</div>
+                        <div class="wf-desc">Short 1-line description of this film.</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Film →</div>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <a href="soleIP.html">
+                        <div class="img-placeholder film-card-img"><span>Movie Poster</span></div>
+                    </a>
+                    <div class="film-card-body">
+                        <div class="film-year">2023</div>
+                        <div class="wf-title">[ Film Name ]</div>
+                        <div class="wf-desc">Short 1-line description.</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Film →</div>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <a href="soleIP.html">
+                        <div class="img-placeholder film-card-img"><span>Movie Poster</span></div>
+                    </a>
+                    <div class="film-card-body">
+                        <div class="film-year">2024</div>
+                        <div class="wf-title">[ Film Name ]</div>
+                        <div class="wf-desc">Short 1-line description.</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Film →</div>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <a href="soleIP.html">
+                        <div class="img-placeholder film-card-img"><span>Movie Poster</span></div>
+                    </a>
+                    <div class="film-card-body">
+                        <div class="film-year">2026</div>
+                        <div class="wf-title">[ Film Name ]</div>
+                        <div class="wf-desc">Short 1-line description.</div>
+                        <div class="arrow-link" style="display:block; margin-top:10px;">View Film →</div>
+                    </div>
+                </div>
+            </div>
+            <div class="annotation">Filter tab "Films/Movies" shows only this section's cards</div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════
+     6. FOOTER
+══════════════════════════════ -->
+    <div class="section-wrapper">
+        <span class="section-tag">06 · Footer</span>
+        <div class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="navbar-logo"
+                        style="margin-bottom:16px; background:#1a1a1a; color:#ffb347; width:100px; height:32px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; letter-spacing:2px;">
+                        MONSTA</div>
+                    <div class="wf-desc">Short company tagline or mission statement.</div>
+                    <div style="margin-top:16px; display:flex; gap:10px;">
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            FB</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            IG</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            YT</div>
+                        <div
+                            style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">
+                            TW</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="wf-title">Company</div>
+                    <span class="footer-link">About Us</span>
+                    <span class="footer-link">Career</span>
+                    <span class="footer-link">News</span>
+                    <span class="footer-link">Contact</span>
+                </div>
+                <div>
+                    <div class="wf-title">Our IPs</div>
+                    <span class="footer-link">BoBoi Boy</span>
+                    <span class="footer-link">Mechamato</span>
+                    <span class="footer-link">All Series</span>
+                    <span class="footer-link">All Films</span>
+                </div>
+                <div>
+                    <div class="wf-title">Products</div>
+                    <span class="footer-link">MONSTA Store</span>
+                    <span class="footer-link">MGC (MY)</span>
+                    <span class="footer-link">MGC (ID)</span>
+                    <span class="footer-link">Report Issue</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 MONSTA Studio. All rights reserved.</span>
+                <span>Privacy Policy · Terms of Use</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

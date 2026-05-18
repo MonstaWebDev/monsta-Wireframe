@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTA.COM – Our Partnership Page Wireframe</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Courier New', monospace;
+    background: #f0ede8;
+    color: #1a1a1a;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    position: fixed;
+    top: 16px; right: 16px;
+    background: #1a1a1a;
+    color: #f0ede8;
+    padding: 12px 16px;
+    font-size: 11px;
+    z-index: 999;
+    border-radius: 4px;
+    line-height: 1.8;
+    max-width: 200px;
+  }
+  .legend:hover { opacity: 0.1; }
+  .legend span { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: middle; }
+  .leg-nav    { background: #ffb347; }
+  .leg-hero   { background: #a8c4e0; }
+  .leg-section{ background: #c8e6c9; }
+  .leg-card   { background: #e1bee7; }
+  .leg-dark   { background: #1a1a1a; }
+  .leg-footer { background: #b0bec5; }
+
+  /* ── WIREFRAME LABELS ── */
+  .wf-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .wf-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+  }
+  .wf-desc {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  /* ── PLACEHOLDER SHAPES ── */
+  .img-placeholder {
+    background: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .img-placeholder::before,
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    background: #bbb;
+    width: 100%;
+    height: 1px;
+  }
+  .img-placeholder::before { transform: rotate(var(--r1, 12deg)); }
+  .img-placeholder::after  { transform: rotate(var(--r2, -12deg)); }
+  .img-placeholder span {
+    position: relative;
+    z-index: 1;
+    background: #ddd;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  .btn-placeholder {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid #555;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    margin-right: 8px;
+    cursor: default;
+  }
+  .btn-placeholder.filled { background: #555; color: #fff; }
+  .btn-placeholder.light  { border-color: #f0ede8; color: #f0ede8; }
+  .btn-placeholder.light.filled { background: #f0ede8; color: #1a1a1a; }
+
+  /* ── TAGS ── */
+  .ip-tag {
+    display: inline-block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid #888;
+    padding: 2px 8px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    color: #555;
+  }
+  .ip-tag.dark  { background: #1a1a1a; color: #f0ede8; border-color: #1a1a1a; }
+  .ip-tag.accent{ background: #ffb347; border-color: #ffb347; color: #1a1a1a; font-weight: bold; }
+
+  /* ── SECTION WRAPPER ── */
+  .section-wrapper {
+    border: 1.5px dashed #aaa;
+    margin: 0;
+    position: relative;
+  }
+  .section-tag {
+    position: absolute;
+    top: 8px; left: 8px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: #1a1a1a;
+    color: #f0ede8;
+    padding: 2px 8px;
+    z-index: 10;
+  }
+
+  /* ── ANNOTATIONS ── */
+  .annotation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #e74c3c;
+    margin-top: 8px;
+  }
+  .annotation::before { content: '📌'; font-size: 11px; }
+  .annotation.green { color: #2e7d32; }
+  .annotation.green::before { content: '📌'; }
+
+  /* ════════════════════════
+     1. NAVBAR
+  ════════════════════════ */
+  .navbar {
+    background: #ffb347;
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .navbar-logo {
+    width: 100px; height: 32px;
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffb347;
+    font-size: 11px; font-weight: bold; letter-spacing: 2px;
+    text-decoration: none;
+  }
+  .navbar-links { display: flex; gap: 24px; }
+  .navbar-links span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: default;
+    padding-bottom: 2px;
+  }
+  .navbar-links span.active {
+    border-bottom: 2px solid #1a1a1a;
+    font-weight: bold;
+  }
+  .navbar-links a { text-decoration: none; color: #1a1a1a; }
+  .navbar-cta {
+    background: #1a1a1a;
+    color: #ffb347;
+    padding: 6px 16px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ════════════════════════
+     2. HERO / PAGE INTRO
+  ════════════════════════ */
+  .hero-partnership {
+    background: #a8c4e0;
+    min-height: 60vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-partnership-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #b8d4ea 0%, #8aafc8 100%);
+    display: flex; align-items: center; justify-content: flex-end;
+  }
+  /* Abstract shape placeholder for right side visual */
+  .hero-shape {
+    width: 45%;
+    height: 100%;
+    background: #8aafc8;
+    opacity: 0.4;
+    position: absolute;
+    right: 0; top: 0;
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: #6a9abf;
+  }
+  .hero-partnership-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 40px 60px;
+    max-width: 600px;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: #1a1a1a;
+    color: #a8c4e0;
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .hero-headline {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+  .hero-tagline {
+    font-size: 13px;
+    color: #334;
+    margin-bottom: 28px;
+    line-height: 1.7;
+    max-width: 460px;
+  }
+  .breadcrumb {
+    font-size: 10px;
+    color: #556;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ════════════════════════
+     3. SERVICES
+  ════════════════════════ */
+  .section-services {
+    background: #c8e6c9;
+    padding: 60px 40px;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+  }
+  .section-header-left .wf-title { font-size: 22px; }
+
+  /* Services Grid — 3 columns */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .service-card {
+    background: #fff;
+    border: 1.5px solid #1a1a1a;
+    padding: 20px;
+  }
+  .service-card-number {
+    font-size: 10px;
+    font-weight: bold;
+    color: #aaa;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .service-card .wf-title { font-size: 13px; margin-bottom: 8px; }
+  .service-card .wf-desc  { font-size: 11px; }
+
+  /* 7th card — full width */
+  .service-card.full-width { grid-column: span 3; display: flex; gap: 24px; }
+  .service-card.full-width .service-card-body { flex: 1; }
+
+  /* ════════════════════════
+     4. PORTFOLIO / PAST PROJECTS
+  ════════════════════════ */
+  .section-portfolio {
+    background: #f5f5f5;
+    padding: 60px 40px;
+    border-top: 1.5px dashed #ccc;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .portfolio-card {
+    background: #fff;
+    border: 1.5px solid #1a1a1a;
+    overflow: hidden;
+  }
+  .portfolio-card.featured { grid-column: span 2; }
+  .portfolio-card-img { --r1: 12deg; --r2: -12deg; }
+  .portfolio-card-img.large  { height: 220px; }
+  .portfolio-card-img.normal { height: 160px; }
+  .portfolio-card-body { padding: 14px; }
+  .portfolio-card-body .wf-title  { font-size: 13px; margin-bottom: 6px; }
+  .portfolio-client { font-size: 10px; color: #888; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Client / Partner Logo Strip */
+  .clients-strip {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1.5px dashed #ccc;
+    text-align: center;
+  }
+  .clients-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .client-logo {
+    width: 100px; height: 44px;
+    background: #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #aaa;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* ════════════════════════
+     5. CONTACT / GET IN TOUCH
+  ════════════════════════ */
+  .section-contact {
+    background: #1a1a1a;
+    padding: 60px 40px;
+  }
+  .section-contact .wf-label { color: #888; }
+  .section-contact .wf-title { color: #f0ede8; font-size: 26px; margin-bottom: 12px; }
+  .section-contact .wf-desc  { color: #aaa; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  /* Email block */
+  .email-block {
+    background: #2a2a2a;
+    border: 1.5px solid #444;
+    border-left: 4px solid #ffb347;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .email-block-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .email-block-address {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f0ede8;
+    letter-spacing: 1px;
+  }
+  .email-block-sub {
+    font-size: 11px;
+    color: #666;
+    margin-top: 6px;
+  }
+
+  /* What to expect — right side */
+  .expect-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .expect-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .expect-item:first-of-type { border-top: 1px solid #2a2a2a; }
+  .expect-num {
+    font-size: 24px;
+    font-weight: bold;
+    color: #444;
+    line-height: 1;
+    min-width: 36px;
+  }
+  .expect-step { font-size: 12px; font-weight: bold; color: #f0ede8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .expect-step-desc { font-size: 11px; color: #666; line-height: 1.6; }
+
+  /* ════════════════════════
+     6. FOOTER
+  ════════════════════════ */
+  .footer {
+    background: #b0bec5;
+    padding: 50px 40px 24px;
+    border-top: 2px solid #1a1a1a;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-col .wf-title { font-size: 12px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .footer-link { display: block; font-size: 11px; color: #555; padding: 3px 0; text-decoration: none; }
+  .footer-bottom {
+    border-top: 1px solid #9eacb4;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #667;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     01 · NAVBAR
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">01 · Navbar</span>
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">MONSTA</a>
+    <div class="navbar-links">
+      <span><a href="aboutus.html">About Us</a></span>
+      <span><a href="ourIPs.html">Our IPs</a></span>
+      <span class="active"><a href="partnership.html">Our Partnership</a></span>
+      <span><a href="https://news.monsta.com/">Blog</a></span>
+      <span><a href="career.html">Career</a></span>
+      <span><a href="contactus.html">Contact</a></span>
+    </div>
+    <div class="navbar-cta">Store →</div>
+  </nav>
+</div>
+
+<!-- ══════════════════════════
+     02 · HERO / PAGE INTRO
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">02 · Hero — Page Intro</span>
+  <div class="hero-partnership">
+    <div class="hero-partnership-bg">
+      <div class="hero-shape"><span>[ Studio / Work Visual ]</span></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(184,212,234,0.95) 45%, transparent 80%);"></div>
+    </div>
+
+    <div class="hero-partnership-content">
+      <div class="breadcrumb">Home / Our Partnership</div>
+      <div class="hero-eyebrow">Work With MONSTA</div>
+      <div class="hero-headline">Beyond<br>Animation.</div>
+      <div class="hero-tagline">
+        We don't just create stories — we build brands, characters, and experiences 
+        that connect with millions. Whatever your project needs, MONSTA has the creative 
+        firepower to bring it to life.
+      </div>
+      <div>
+        <div class="btn-placeholder filled">Let's Work Together →</div>
+      </div>
+      <div class="annotation">Hero headline, subtext & CTA copy to be finalized by content team. CTA scrolls to Section 05 · Contact.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     03 · SERVICES
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">03 · What We Offer — Services</span>
+  <div class="section-services">
+
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="wf-label">Section 03</div>
+        <div class="wf-title">Our Services</div>
+        <div class="wf-desc">What MONSTA can do for your brand, campaign, or project.</div>
+      </div>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 01 -->
+      <div class="service-card">
+        <div class="service-card-number">01</div>
+        <div class="wf-title">Animation Production</div>
+        <div class="wf-desc">
+          Full-pipeline 2D animation — storyboarding, character animation, and final delivery. 
+          Built for series, films, commercials, and branded content.
+        </div>
+        <div class="ip-tag">Production</div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-card">
+        <div class="service-card-number">02</div>
+        <div class="wf-title">Character Design</div>
+        <div class="wf-desc">
+          Original character creation tailored to your brand's personality. 
+          Concept art, style sheets, and final design assets included.
+        </div>
+        <div class="ip-tag">Creative</div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-card">
+        <div class="service-card-number">03</div>
+        <div class="wf-title">Mascot Design & Development</div>
+        <div class="wf-desc">
+          We design mascots that become icons — from initial concept to brand guidelines. 
+          Mascots audiences remember.
+        </div>
+        <div class="ip-tag">Creative</div>
+      </div>
+
+      <!-- 04 -->
+      <div class="service-card">
+        <div class="service-card-number">04</div>
+        <div class="wf-title">Jingle Production</div>
+        <div class="wf-desc">
+          Original music and jingles for brand campaigns, intros, and content series. 
+          Catchy, professional, ready to use.
+        </div>
+        <div class="ip-tag">Production</div>
+      </div>
+
+      <!-- 05 -->
+      <div class="service-card">
+        <div class="service-card-number">05</div>
+        <div class="wf-title">Content Licensing</div>
+        <div class="wf-desc">
+          License MONSTA's IPs and characters for your brand or campaign. 
+          Flexible arrangements for regional and global use.
+        </div>
+        <div class="ip-tag">Business</div>
+      </div>
+
+      <!-- 06 -->
+      <div class="service-card">
+        <div class="service-card-number">06</div>
+        <div class="wf-title">Media Placement & Promotion</div>
+        <div class="wf-desc">
+          Strategic media placement reaching the right audience through the right channels 
+          across Malaysia and Southeast Asia.
+        </div>
+        <div class="ip-tag">Business</div>
+      </div>
+
+      <!-- 07 — Full width -->
+      <div class="service-card full-width">
+        <div class="img-placeholder" style="width:180px; height:120px; flex-shrink:0; --r1:10deg; --r2:-10deg;"><span>Visual</span></div>
+        <div class="service-card-body">
+          <div class="service-card-number">07</div>
+          <div class="wf-title">Merchandising & Licensing</div>
+          <div class="wf-desc">
+            From collectibles to apparel — we develop and license merchandise built around our IPs and characters. 
+            Partner with MONSTA to bring branded products to market, from design to distribution.
+          </div>
+          <div style="margin-top:10px;">
+            <div class="ip-tag accent">Flagship Service</div>
+            <div class="ip-tag">Business</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /services-grid -->
+
+    <div class="annotation">Each service card needs: final service name, 2–3 sentence description. Tags (Creative / Production / Business) indicate which department handles it — confirm with boss if this should be visible to public or removed.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     04 · PORTFOLIO / PAST PROJECTS
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">04 · Portfolio — Past Projects & Clients</span>
+  <div class="section-portfolio">
+
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="wf-label">Section 04</div>
+        <div class="wf-title">Our Work</div>
+        <div class="wf-desc">Brands and companies we've worked with — bringing their stories to life.</div>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Featured card — spans 2 cols -->
+      <div class="portfolio-card featured">
+        <div class="img-placeholder portfolio-card-img large"><span>Project Key Visual / Campaign Image</span></div>
+        <div class="portfolio-card-body">
+          <div class="ip-tag dark">Animation Production</div>
+          <div class="ip-tag">Mascot Design</div>
+          <div class="wf-title">[ Featured Project Name ]</div>
+          <div class="portfolio-client">Client: [ Client Name ] · Year: [ Year ]</div>
+        </div>
+      </div>
+
+      <!-- Side card -->
+      <div class="portfolio-card">
+        <div class="img-placeholder portfolio-card-img normal"><span>Project Image</span></div>
+        <div class="portfolio-card-body">
+          <div class="ip-tag">Character Design</div>
+          <div class="wf-title">[ Project Name ]</div>
+          <div class="portfolio-client">Client: [ Client Name ]</div>
+        </div>
+      </div>
+
+      <!-- Card row 2 -->
+      <div class="portfolio-card">
+        <div class="img-placeholder portfolio-card-img normal"><span>Project Image</span></div>
+        <div class="portfolio-card-body">
+          <div class="ip-tag">Content Licensing</div>
+          <div class="wf-title">[ Project Name ]</div>
+          <div class="portfolio-client">Client: [ Client Name ]</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="img-placeholder portfolio-card-img normal"><span>Project Image</span></div>
+        <div class="portfolio-card-body">
+          <div class="ip-tag">Merchandising</div>
+          <div class="wf-title">[ Project Name ]</div>
+          <div class="portfolio-client">Client: [ Client Name ]</div>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="img-placeholder portfolio-card-img normal"><span>Project Image</span></div>
+        <div class="portfolio-card-body">
+          <div class="ip-tag">Jingle Production</div>
+          <div class="wf-title">[ Project Name ]</div>
+          <div class="portfolio-client">Client: [ Client Name ]</div>
+        </div>
+      </div>
+
+    </div><!-- /portfolio-grid -->
+
+    <!-- Client Logos -->
+    <div class="clients-strip">
+      <div class="wf-label">Section 04 · Trusted By</div>
+      <div class="wf-desc">Partner / client logo strip — same style as Homepage Section 08</div>
+      <div class="clients-row">
+        <div class="client-logo">Client Logo</div>
+        <div class="client-logo">Client Logo</div>
+        <div class="client-logo">Client Logo</div>
+        <div class="client-logo">Client Logo</div>
+        <div class="client-logo">Client Logo</div>
+        <div class="client-logo">Client Logo</div>
+      </div>
+    </div>
+
+    <div class="annotation">Content team needs: project name, client name, year, service category, and project image per card. Featured card (top-left, wider) = most impressive project. Logo strip needs final approved client logos.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     05 · CONTACT / GET IN TOUCH
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">05 · Get In Touch — Contact</span>
+  <div class="section-contact">
+
+    <div class="wf-label">Section 05</div>
+    <div class="wf-title">Let's Build Something Together.</div>
+    <div class="wf-desc">Single contact point for all partnership, licensing, and production enquiries.</div>
+
+    <div class="contact-grid">
+
+      <!-- Left: contact info -->
+      <div>
+        <div class="email-block">
+          <div class="email-block-label">Business Enquiries — All Services</div>
+          <div class="email-block-address">business@monsta.com</div>
+          <div class="email-block-sub">Covers: Animation · Character Design · Mascot · Jingle · Licensing · Media · Merch</div>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <div class="btn-placeholder light filled">Send Us An Email →</div>
+        </div>
+
+        <div class="wf-desc" style="color:#555; font-size:11px; margin-top:12px;">
+          Short body copy here — e.g. "Have a project in mind? Reach out and let's talk."<br>
+          Keep it warm and inviting, not formal.
+        </div>
+
+        <div class="annotation" style="color:#5a9;">CTA button = mailto:business@monsta.com — no form needed for now.</div>
+      </div>
+
+      <!-- Right: what to expect -->
+      <div>
+        <div class="expect-label">What Happens After You Reach Out</div>
+
+        <div class="expect-item">
+          <div class="expect-num">01</div>
+          <div>
+            <div class="expect-step">We Review Your Enquiry</div>
+            <div class="expect-step-desc">Our team reads every email and gets back to you within 3–5 business days.</div>
+          </div>
+        </div>
+
+        <div class="expect-item">
+          <div class="expect-num">02</div>
+          <div>
+            <div class="expect-step">Discovery Call</div>
+            <div class="expect-step-desc">A quick call to understand your needs, timeline, and project goals.</div>
+          </div>
+        </div>
+
+        <div class="expect-item">
+          <div class="expect-num">03</div>
+          <div>
+            <div class="expect-step">Proposal & Next Steps</div>
+            <div class="expect-step-desc">We put together a tailored proposal. If it fits — we get to work.</div>
+          </div>
+        </div>
+
+        <div class="annotation" style="color:#5a9; margin-top:16px;">Step descriptions to be confirmed/refined by boss — adjust tone as needed.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     06 · FOOTER
+══════════════════════════ -->
+<div class="section-wrapper">
+  <span class="section-tag">06 · Footer</span>
+  <div class="footer">
+    <div class="footer-grid">
+
+      <div>
+        <div class="navbar-logo" style="margin-bottom:16px; text-decoration:none; display:flex; width:100px; height:32px; background:#1a1a1a; align-items:center; justify-content:center; color:#ffb347; font-size:11px; font-weight:bold; letter-spacing:2px;">MONSTA</div>
+        <div class="wf-desc">Short company tagline or mission statement. 1–2 lines.</div>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <div style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">FB</div>
+          <div style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">IG</div>
+          <div style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">YT</div>
+          <div style="width:32px;height:32px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;color:#f0ede8;font-size:10px;">TW</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="wf-title">Company</div>
+        <span class="footer-link">About Us</span>
+        <span class="footer-link">Career</span>
+        <span class="footer-link">News</span>
+        <span class="footer-link">Contact</span>
+      </div>
+
+      <div class="footer-col">
+        <div class="wf-title">Our IPs</div>
+        <span class="footer-link">BoBoiBoy</span>
+        <span class="footer-link">Mechamato</span>
+        <span class="footer-link">All Series</span>
+        <span class="footer-link">All Films</span>
+      </div>
+
+      <div class="footer-col">
+        <div class="wf-title">Products</div>
+        <span class="footer-link">MONSTA Store</span>
+        <span class="footer-link">MGC (MY)</span>
+        <span class="footer-link">MGC (ID)</span>
+        <span class="footer-link">Report Issue</span>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MONSTA Studio. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
